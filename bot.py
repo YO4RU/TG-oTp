@@ -1,9 +1,9 @@
 import telebot, smtplib, random, time, re, html
 from email.mime.text import MIMEText
 
-xT = "8908556557:AAECC2m142m2mlphfSa23MwaPbKnWBacaLY"
+xT = "ur_TG_ToKeN"
 xG = "user@gmail.com"
-xP = "oass"
+xP = "pass"
 #get pass from : https://myaccount.google.com/apppasswords
 BoT = telebot.TeleBot(xT, parse_mode="HTML")
 
