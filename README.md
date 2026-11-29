@@ -1,163 +1,188 @@
-# xMaSrY_BoT
+<div align="center">
 
-```{=html}
-<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:090909,50:30070d,100:e32636&text=xMaSrY_BoT&fontColor=ffffff&fontSize=58&fontAlignY=45&desc=SECURE%20EMAIL%20VERIFICATION%20SYSTEM&descAlignY=68&descSize=14&stroke=e32636&strokeWidth=1" width="100%" alt="xMaSrY_BoT banner">
+
+  <br>
+
+  <img src="https://img.shields.io/badge/PYTHON-111111?style=for-the-badge&logo=python&logoColor=e32636">
+  <img src="https://img.shields.io/badge/TELEGRAM-111111?style=for-the-badge&logo=telegram&logoColor=e32636">
+  <img src="https://img.shields.io/badge/GMAIL_SMTP-111111?style=for-the-badge&logo=gmail&logoColor=e32636">
+
+  <br><br>
+
+   **A clean and secure email verification bot built for Telegram.**
+
+  <br>
+
+  [FEATURES](#-features) · [INSTALLATION](#-installation) · [CONFIGURATION](#-configuration) · [COMMANDS](#-commands) · [SECURITY](#-security)
+
+</div>
+
+---
+
+##  01 · OVERVIEW
+
+`xMaSrY_BoT` allows Telegram users to verify ownership of an email address using a one-time six-digit code delivered through Gmail.
+
+The project combines a minimal Telegram interaction flow with a custom HTML email template matching the xMaSrY visual identity.
+
+##  02 · FEATURES
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>✉ Email Delivery</h3>
+      Sends verification codes through Gmail SMTP over a secure SSL connection.
+    </td>
+    <td width="50%">
+      <h3>⌛ Code Expiration</h3>
+      Verification codes automatically expire after five minutes.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3> Attempt Protection</h3>
+      Limits each verification session to three incorrect attempts.
+    </td>
+    <td>
+      <h3>⏱ Request Cooldown</h3>
+      Applies a 60-second cooldown between code requests.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🎨 Custom Email Design</h3>
+      Includes a responsive HTML email template with the xMaSrY identity.
+    </td>
+    <td>
+      <h3> Simple Controls</h3>
+      Start or cancel verification directly inside Telegram.
+    </td>
+  </tr>
+</table>
+
+##  03 · HOW IT WORKS
+
+```text
+       TELEGRAM USER
+             │
+             ▼
+        /start command
+             │
+             ▼
+       Enter email address
+             │
+             ▼
+       Validate email format
+             │
+             ▼
+      Generate 6-digit code
+             │
+             ▼
+        Send with Gmail
+             │
+             ▼
+      User enters the code
+             │
+       ┌─────┴─────┐
+       ▼           ▼
+    SUCCESS      FAILED
+       │           │
+       ▼           ▼
+ Email verified  Retry / Lock
 ```
-`<b>`{=html}xMaSrY_BoT`</b>`{=html}`<br>`{=html} `<sub>`{=html}SECURE
-EMAIL VERIFICATION SYSTEM`</sub>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">`{=html}
-`<img src="https://img.shields.io/badge/Telegram-Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white">`{=html}
-`<img src="https://img.shields.io/badge/Email-Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white">`{=html}
-`<img src="https://img.shields.io/badge/Status-Active-success?style=flat-square">`{=html}
-```{=html}
-</p>
-```
-A Telegram bot that sends a six-digit verification code to an email
-address and verifies the code entered by the user.
 
-## Features
+##  04 · INSTALLATION
 
--   Sends verification codes through Gmail SMTP.
--   HTML email template with the xMaSrY_BoT identity.
--   Six-digit randomly generated verification codes.
--   Code expiration after **5 minutes**.
--   Maximum of **3 incorrect attempts** per verification session.
--   **60-second** cooldown between code requests.
--   `/start` to begin a verification session.
--   `/cancel` to cancel the current session.
--   Basic email address validation.
--   HTML escaping for user-provided text displayed in Telegram.
+1. Clone the repository
 
-## Requirements
-
--   Python 3.10 or newer.
--   A Telegram bot token from [@BotFather](https://t.me/BotFather).
--   A Gmail account with 2-Step Verification enabled.
--   A Gmail App Password.
-
-## Installation
-
-Clone the repository:
-
-``` bash
+```bash
 git clone https://github.com/USERNAME/REPOSITORY.git
 cd REPOSITORY
 ```
 
-Install dependencies:
+2. Install dependencies
 
-``` bash
+```bash
 pip install -r requirements.txt
 ```
 
-## Configuration
+3. Configure your credentials
 
-Set these environment variables before running the bot:
+Set your Telegram bot token, Gmail address, and Gmail App Password in your local configuration.
 
-  Variable               Description
-  ---------------------- ------------------------------------------------
-  `BOT_TOKEN`            Telegram bot token
-  `GMAIL_ADDRESS`        Gmail address used to send verification emails
-  `GMAIL_APP_PASSWORD`   Gmail App Password
+4. Start the bot
 
-Example for Linux or Pydroid terminal:
-
-``` bash
-export BOT_TOKEN="YOUR_TELEGRAM_BOT_TOKEN"
-export GMAIL_ADDRESS="your-email@gmail.com"
-export GMAIL_APP_PASSWORD="YOUR_GMAIL_APP_PASSWORD"
-```
-
-In your Python code, load the values with:
-
-``` python
-import os
-
-xT = os.environ["BOT_TOKEN"]
-xG = os.environ["GMAIL_ADDRESS"]
-xP = os.environ["GMAIL_APP_PASSWORD"]
-```
-
-Do not put real credentials in your source code or commit them to
-GitHub.
-
-## Gmail App Password
-
-1.  Enable 2-Step Verification on your Google Account.
-2.  Open [Google App
-    Passwords](https://myaccount.google.com/apppasswords).
-3.  Generate an app password.
-4.  Use that password as `GMAIL_APP_PASSWORD`.
-
-Google may restrict App Password availability depending on account
-security settings.
-
-## Run
-
-``` bash
+```bash
 python bot.py
 ```
 
-When the bot starts, open it on Telegram and send `/start`.
+##  05 · CONFIGURATION
 
-## Commands
+| Setting | Description |
+|:--|:--|
+| `xT` | Telegram bot token |
+| `xG` | Gmail sender address |
+| `xP` | Gmail App Password |
+| `xOtP` | Verification lifetime — 300 seconds |
+| `xMaXAtTs` | Maximum incorrect attempts — 3 |
 
-  Command     Description
-  ----------- -----------------------------------------
-  `/start`    Start email verification
-  `/cancel`   Cancel the current verification session
+### Gmail App Password
 
-## Verification Flow
+1. Enable 2-Step Verification on your Google Account.
+2. Visit [Google App Passwords](https://myaccount.google.com/apppasswords).
+3. Generate an App Password.
+4. Configure it locally as `xP`.
 
-1.  The user sends `/start`.
-2.  The bot asks for an email address.
-3.  The bot validates the email format.
-4.  The bot sends a six-digit code to that address.
-5.  The user enters the received code.
-6.  The bot confirms the email when the code is correct.
+> Important: Never publish your Telegram token or Gmail App Password. Use environment variables or a private local configuration file, and keep credentials out of Git commits. If credentials have already been exposed, revoke and replace them.
 
-A code expires after five minutes. The user has up to three incorrect
-attempts.
+##  06 · COMMANDS
 
-## Project Structure
+| Command | Action |
+|:--|:--|
+| `/start` | Start the email verification process |
+| `/cancel` | Cancel the current verification session |
 
-``` text
-.
+##  07 · PROJECT STRUCTURE
+
+```text
+xMaSrY_BoT/
+│
 ├── bot.py
-├── README.md
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
-## Security Notes
+##  08 · TECH STACK
 
--   Never publish your Telegram bot token or Gmail App Password.
--   If a credential has been exposed, revoke or rotate it immediately.
--   Keep secrets in environment variables, not in `bot.py`.
--   The current in-memory session and cooldown data are cleared when the
-    bot restarts.
--   This project verifies access to an email inbox; it does not prove a
-    person's real-world identity.
--   Use the bot only for addresses whose owners requested verification.
+- Python — Core programming language.
+- pyTelegramBotAPI — Telegram Bot API integration.
+- smtplib — Gmail SMTP email delivery.
+- MIMEText — HTML email composition.
 
-## Author
+##  09 · SECURITY
 
-**xMaSrY**
+- Verification codes are generated using Python's `SystemRandom`.
+- Codes expire after five minutes.
+- Each session allows a maximum of three incorrect attempts.
+- A per-user cooldown helps reduce repeated email requests.
+- Session data is stored in memory and is cleared when the process restarts.
+- Only verify email addresses whose owners have requested verification.
 
-Developer: [@YO4RU](https://t.me/YO4RU)
+---
 
-------------------------------------------------------------------------
+<div align="center">
 
-```{=html}
-<p align="center">
-```
-`<b>`{=html} xMaSrY_BoT `</b>`{=html}`<br>`{=html} `<sub>`{=html}BUILT
-WITH PYTHON`</sub>`{=html}
-```{=html}
-</p>
-```
+  <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:e32636,100:090909" width="100%">
+
+  <h2> xMaSrY</h2>
+
+   **DEVELOPED BY <a href="https://t.me/YO4RU">@YO4RU</a>**
+
+  <sub> BUILT WITH PYTHON ·  POWERED BY xMaSrY_BoT</sub>
+
+  <br><br>
+
+  <img src="https://img.shields.io/badge/EGO_TEAM-111111?style=for-the-badge&labelColor=111111&color=e32636">
+
+</div>
